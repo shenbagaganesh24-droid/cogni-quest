@@ -63,7 +63,7 @@
         </div>
 
         <!-- Manage Users -->
-        <div class="section-heading">
+       <div class="section-heading" id="connectedUsers">
             <h2>My Connected Users</h2>
             <button class="btn btn-success" type="button"
             onclick="showAddUserForm()">
@@ -193,7 +193,9 @@ View Profile
                     <div class="feature-icon">🧩</div>
                     <h4>Game Activities</h4>
                     <p>Monitor games and user participation.</p>
-                    <button class="btn btn-outline-success">View Activities</button>
+                    <button class="btn btn-outline-success" type="button"
+onclick="document.getElementById('connectedUsers').scrollIntoView({behavior:'smooth'})">
+View Activities</button>
                 </div>
             </div>
 
