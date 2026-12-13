@@ -262,7 +262,9 @@ Manage Album</button>
                     <div class="feature-icon">⚙️</div>
                     <h4>Settings</h4>
                     <p>Manage language and account settings.</p>
-                    <button class="btn btn-outline-success">Open Settings</button>
+                    <button class="btn btn-outline-success" type="button"
+onclick="document.getElementById('caregiverSettings').scrollIntoView({behavior:'smooth'})">
+Open Settings</button>
                 </div>
             </div>
 
@@ -451,6 +453,32 @@ Manage Album</button>
     </div>
 </section>
 <!-- End Family Memories Section -->
+<!-- Caregiver Settings Section -->
+<section class="container my-4" id="caregiverSettings">
+    <h2>Caregiver Settings</h2>
+    <p>Manage your dashboard preferences.</p>
+
+    <div class="card p-3">
+        <h5>🌐 Language Preference</h5>
+        <select class="form-select mb-3" id="caregiverLanguage">
+            <option value="English">English</option>
+            <option value="Tamil">தமிழ்</option>
+            <option value="Hindi">हिन्दी</option>
+        </select>
+
+        <h5>🔔 Notifications</h5>
+        <label>
+            <input type="checkbox" checked>
+            Enable notifications
+        </label>
+
+        <hr>
+
+        <h5>👤 Account</h5>
+        <p>Caregiver account settings</p>
+    </div>
+</section>
+<!-- End Caregiver Settings Section -->
     
     <footer class="dashboard-footer">
         Cogni Quest © 2026 | Caregiver Portal
