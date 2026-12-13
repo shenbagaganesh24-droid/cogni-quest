@@ -194,7 +194,7 @@ View Profile
                     <h4>Game Activities</h4>
                     <p>Monitor games and user participation.</p>
                     <button class="btn btn-outline-success" type="button"
-onclick="document.getElementById('connectedUsers').scrollIntoView({behavior:'smooth'})">
+onclick="document.getElementById('gameActivities').scrollIntoView({behavior:'smooth'})">
 View Activities</button>
                 </div>
             </div>
@@ -348,7 +348,42 @@ View Activities</button>
     </div>
 </div>
 <!-- End Caregiver Notifications and Reminders -->
+<!-- Game Activities Section -->
+<section class="container my-4" id="gameActivities">
+    <h2>Game Activities</h2>
+    <p>Sample game participation records</p>
 
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Game</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>User 1</td>
+                    <td>Memory Match</td>
+                    <td>Completed</td>
+                </tr>
+                <tr>
+                    <td>User 2</td>
+                    <td>Number Challenge</td>
+                    <td>Completed</td>
+                </tr>
+                <tr>
+                    <td>User 3</td>
+                    <td>Pattern Recall</td>
+                    <td>Pending</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<!-- End Game Activities -->
+    
     <footer class="dashboard-footer">
         Cogni Quest © 2026 | Caregiver Portal
     </footer>
