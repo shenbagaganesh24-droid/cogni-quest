@@ -224,7 +224,9 @@ Manage Quizzes</button>
                     <div class="feature-icon">📸</div>
                     <h4>Family Memories</h4>
                     <p>Upload photos and audio memories.</p>
-                    <button class="btn btn-outline-success">Manage Album</button>
+                    <button class="btn btn-outline-success" type="button"
+onclick="document.getElementById('caregiverAlbum').scrollIntoView({behavior:'smooth'})">
+Manage Album</button>
                 </div>
             </div>
 
@@ -420,6 +422,35 @@ Manage Quizzes</button>
     </div>
 </section>
 <!-- End Weekly Assignments -->
+<!-- Family Memories Section -->
+<section class="container my-4" id="caregiverAlbum">
+    <h2>Family Memories Album</h2>
+    <p>Sample memories shared with connected users.</p>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>👨‍👩‍👧 Family Time</h5>
+                <p>Special moments with family.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>🎂 Birthday Memories</h5>
+                <p>Remembering birthday celebrations.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>🏡 Home Memories</h5>
+                <p>Happy moments at home.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Family Memories Section -->
     
     <footer class="dashboard-footer">
         Cogni Quest © 2026 | Caregiver Portal
