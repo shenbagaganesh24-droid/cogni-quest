@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caregiver Dashboard | Cogni Quest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="caregiver-dashboard.html">
+                🧠 Cogni Quest
+            </a>
+
+            <a href="index.html" class="btn btn-outline-success">
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+
+        <!-- Welcome -->
+        <div class="caregiver-welcome">
+            <h1>Welcome, Caregiver! 👋</h1>
+            <p>Manage and support your connected users.</p>
+        </div>
+
+        <!-- Overview -->
+        <h2 class="dashboard-heading">Dashboard Overview</h2>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="overview-card">
+                    <h2>03</h2>
+                    <p>Connected Users</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="overview-card">
+                    <h2>12</h2>
+                    <p>Games Completed</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="overview-card">
+                    <h2>05</h2>
+                    <p>Pending Activities</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Manage Users -->
+        <div class="section-heading">
+            <h2>My Connected Users</h2>
+            <button class="btn btn-success" type="button"
+            onclick="showAddUserForm()">
+                + Add New User
+            </button>
+        </div>
+        <!-- Add User Form -->
+<div id="addUserForm" class="add-user-form" style="display: none;">
+
+    <h3>Add New User</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="newUserName"
+            class="form-control" placeholder="Enter full name">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Age</label>
+        <input type="number" id="newUserAge"
+            class="form-control" placeholder="Enter age">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Preferred Language</label>
+        <select id="newUserLanguage" class="form-select">
+            <option value="">Select Language</option>
+            <option>English</option>
+            <option>Tamil</option>
+            <option>Assamese</option>
+            <option>Bengali</option>
+            <option>Hindi</option>
+            <option>Malayalam</option>
+        </select>
+    </div>
+
+    <button class="btn btn-success" onclick="addNewUser()">
+        Save User
+    </button>
+
+    <button class="btn btn-secondary" onclick="hideAddUserForm()">
+        Cancel
+    </button>
+
+</div>
+<!-- Search Connected Users -->
+<div class="mb-3">
+    <input type="text"
+        id="searchUser"
+        class="form-control"
+        placeholder="🔍 Search users by name..."
+        onkeyup="searchConnectedUsers()">
+</div>
+<div id="newUsersList" class="row g-3 mb-4"></div>
+        <div class="row g-3 mb-5">
+
+            <div class="col-md-4">
+                <div class="connected-user-card">
+                    <div class="user-avatar">👴</div>
+                    <h4>User 1</h4>
+                    <p>Language: English</p>
+                    <button class="btn btn-outline-success"
+onclick="showUserProfile('User 1', 'Not provided', 'English')">
+View Profile
+</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="connected-user-card">
+                    <div class="user-avatar">👵</div>
+                    <h4>User 2</h4>
+                    <p>Language: Tamil</p>
+                    <button class="btn btn-outline-success"
+onclick="showUserProfile('User 2', 'Not provided', 'Tamil')">
+View Profile
+</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="connected-user-card">
+                    <div class="user-avatar">👴</div>
+                    <h4>User 3</h4>
+                    <p>Language: Hindi</p>
+                    <button class="btn btn-outline-success"
+onclick="showUserProfile('User 3', 'Not provided', 'Hindi')">
+View Profile
+</button>
+                </div>
+            </div>
+
+        </div>
+        <!-- Selected User Profile -->
+<div id="userProfileDetails" class="add-user-form"
+     style="display: none;">
+
+    <h3>Selected User Profile</h3>
+
+    <p><strong>Name:</strong> <span id="profileName"></span></p>
+    <p><strong>Age:</strong> <span id="profileAge"></span></p>
+    <p><strong>Language:</strong> <span id="profileLanguage"></span></p>
+
+    <button class="btn btn-secondary"
+        onclick="closeUserProfile()">
+        Close Profile
+    </button>
+
+</div>
+
+        <!-- Caregiver Features -->
+        <h2 class="dashboard-heading">Caregiver Activities</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>Manage Users</h4>
+                    <p>Add and manage multiple user accounts.</p>
+                    <button class="btn btn-outline-success">Manage Users</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🧩</div>
+                    <h4>Game Activities</h4>
+                    <p>Monitor games and user participation.</p>
+                    <button class="btn btn-outline-success">View Activities</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h4>Weekly Assignments</h4>
+                    <p>Assign quizzes and check completion.</p>
+                    <button class="btn btn-outline-success">Manage Quizzes</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Monthly Progress</h4>
+                    <p>View monthly reports for each user.</p>
+                    <button class="btn btn-outline-success" onclick="showMonthlyProgress()">View Reports</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h4>Family Memories</h4>
+                    <p>Upload photos and audio memories.</p>
+                    <button class="btn btn-outline-success">Manage Album</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h4>Reminders</h4>
+                    <p>Set daily routines and reminders.</p>
+                    <button class="btn btn-outline-success">Manage Reminders</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h4>Daily Planner</h4>
+                    <p>Plan daily activities for users.</p>
+                    <button class="btn btn-outline-success">Open Planner</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h4>Notifications</h4>
+                    <p>View activity updates and alerts.</p>
+                    <button class="btn btn-outline-success">View Notifications</button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h4>Settings</h4>
+                    <p>Manage language and account settings.</p>
+                    <button class="btn btn-outline-success">Open Settings</button>
+                </div>
+            </div>
+
+        </div>
+
+    <!-- Monthly Progress Report -->
+<div id="monthlyProgressPanel" class="add-user-form" style="display: none;">
+
+    <h2>Monthly Progress Report</h2>
+
+    <label>Select User:</label>
+    <select id="reportUser" class="form-control mb-3">
+        <option>User 1</option>
+        <option>User 2</option>
+        <option>User 3</option>
+    </select>
+
+    <label>Select Month:</label>
+    <input type="month" id="reportMonth" class="form-control mb-3">
+
+    <h4>Monthly Activity Summary</h4>
+
+    <p>Games Completed: <strong>0</strong></p>
+    <p>Weekly Quiz Results: <strong>Not available yet</strong></p>
+    <p>Active Days: <strong>0</strong></p>
+    <p>Achievements: <strong>0</strong></p>
+    <button class="btn btn-success mt-2"
+        onclick="downloadMonthlyReport()">
+    Download PDF
+</button>
+
+    <button class="btn btn-secondary"
+        onclick="closeMonthlyProgress()">
+        Close Report
+    </button>
+
+</div>
+    </div>
+    <!-- Caregiver Daily Planner -->
+<div class="container my-4" id="dailyPlanner">
+    <div class="feature-card">
+        <h2>📅 Caregiver Daily Planner</h2>
+        <p>Plan and manage daily activities for users.</p>
+
+        <label for="activityName">Activity Name</label>
+        <input type="text" id="activityName"
+            class="form-control mb-2"
+            placeholder="Enter activity">
+
+        <label for="activityTime">Activity Time</label>
+        <input type="time" id="activityTime"
+            class="form-control mb-3">
+
+        <button class="btn btn-success"
+            onclick="addDailyActivity()">
+            Add Activity
+        </button>
+
+        <h5 class="mt-4">Today's Schedule</h5>
+        <ul id="dailyActivityList" class="list-group"></ul>
+    </div>
+</div>
+<!-- End Caregiver Daily Planner -->
+ <!-- Caregiver Notifications and Reminders -->
+<div class="container my-4" id="caregiverReminders">
+    <div class="feature-card">
+        <h2>🔔 Notifications & Reminders</h2>
+        <p>Create reminders for important activities.</p>
+
+        <input type="text" id="reminderText"
+            class="form-control mb-2"
+            placeholder="Enter reminder">
+
+        <input type="date" id="reminderDate"
+            class="form-control mb-2">
+
+        <input type="time" id="reminderTime"
+            class="form-control mb-3">
+
+        <button class="btn btn-primary"
+            onclick="addCaregiverReminder()">
+            Add Reminder
+        </button>
+
+        <h5 class="mt-4">My Reminders</h5>
+        <ul id="caregiverReminderList" class="list-group"></ul>
+    </div>
+</div>
+<!-- End Caregiver Notifications and Reminders -->
+
+    <footer class="dashboard-footer">
+        Cogni Quest © 2026 | Caregiver Portal
+    </footer>
+<script src="js/script.js"></script>
+</body>
+</html>
