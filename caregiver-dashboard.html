@@ -204,7 +204,9 @@ View Activities</button>
                     <div class="feature-icon">📝</div>
                     <h4>Weekly Assignments</h4>
                     <p>Assign quizzes and check completion.</p>
-                    <button class="btn btn-outline-success">Manage Quizzes</button>
+                    <button class="btn btn-outline-success" type="button"
+onclick="document.getElementById('weeklyAssignments').scrollIntoView({behavior:'smooth'})">
+Manage Quizzes</button>
                 </div>
             </div>
 
@@ -383,6 +385,41 @@ View Activities</button>
     </div>
 </section>
 <!-- End Game Activities -->
+<!-- Weekly Assignments Section -->
+<section class="container my-4" id="weeklyAssignments">
+    <h2>Weekly Assignments</h2>
+    <p>Sample assignments for connected users.</p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Assignment</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>User 1</td>
+                    <td>Memory Quiz</td>
+                    <td>Completed</td>
+                </tr>
+                <tr>
+                    <td>User 2</td>
+                    <td>Number Quiz</td>
+                    <td>Pending</td>
+                </tr>
+                <tr>
+                    <td>User 3</td>
+                    <td>Picture Quiz</td>
+                    <td>Completed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<!-- End Weekly Assignments -->
     
     <footer class="dashboard-footer">
         Cogni Quest © 2026 | Caregiver Portal
